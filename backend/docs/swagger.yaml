@@ -1,0 +1,686 @@
+basePath: /
+definitions:
+  applications.Application:
+    properties:
+      application_id:
+        type: integer
+      case_id:
+        type: integer
+      created_at:
+        type: string
+      description:
+        type: string
+      full_name:
+        type: string
+      phone:
+        type: string
+      reviewed_by:
+        type: integer
+      status:
+        $ref: '#/definitions/applications.Status'
+      updated_at:
+        type: string
+    type: object
+  applications.ConvertResult:
+    properties:
+      application_id:
+        type: integer
+      case_id:
+        type: integer
+    type: object
+  applications.CreateRequest:
+    properties:
+      description:
+        type: string
+      full_name:
+        type: string
+      phone:
+        type: string
+    type: object
+  applications.ListResponse:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/applications.Application'
+        type: array
+      total:
+        type: integer
+    type: object
+  applications.Status:
+    enum:
+    - new
+    - reviewing
+    - accepted
+    - rejected
+    type: string
+    x-enum-varnames:
+    - StatusNew
+    - StatusReviewing
+    - StatusAccepted
+    - StatusRejected
+  applications.UpdateStatusRequest:
+    properties:
+      status:
+        $ref: '#/definitions/applications.Status'
+    type: object
+  cases.AssignRequest:
+    properties:
+      lawyer_employee_id:
+        type: integer
+    type: object
+  cases.Case:
+    properties:
+      accident_datetime:
+        type: string
+      accident_location:
+        type: string
+      case_id:
+        type: integer
+      case_number:
+        type: string
+      case_status_id:
+        type: integer
+      case_type:
+        type: string
+      client_id:
+        type: integer
+      created_at:
+        type: string
+      description:
+        type: string
+      district:
+        type: string
+      gai_info:
+        type: string
+      general_info:
+        type: string
+      insurance_company_id:
+        type: integer
+      lawyer_employee_id:
+        type: integer
+      office_id:
+        type: integer
+      service_percentage:
+        type: number
+      updated_at:
+        type: string
+    type: object
+  cases.CreateRequest:
+    properties:
+      accident_datetime:
+        type: string
+      accident_location:
+        type: string
+      case_number:
+        type: string
+      case_status_id:
+        type: integer
+      case_type:
+        type: string
+      client_id:
+        type: integer
+      description:
+        type: string
+      district:
+        type: string
+      gai_info:
+        type: string
+      general_info:
+        type: string
+      insurance_company_id:
+        type: integer
+      lawyer_employee_id:
+        type: integer
+      office_id:
+        type: integer
+      service_percentage:
+        type: number
+    type: object
+  cases.ListResponse:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/cases.Case'
+        type: array
+      total:
+        type: integer
+    type: object
+  cases.UpdateRequest:
+    properties:
+      accident_datetime:
+        type: string
+      accident_location:
+        type: string
+      case_number:
+        type: string
+      case_type:
+        type: string
+      description:
+        type: string
+      district:
+        type: string
+      gai_info:
+        type: string
+      general_info:
+        type: string
+      insurance_company_id:
+        type: integer
+      service_percentage:
+        type: number
+    type: object
+  cases.UpdateStatusRequest:
+    properties:
+      case_status_id:
+        type: integer
+    type: object
+  httpapi.MeResponse:
+    properties:
+      email:
+        example: chief1@gmail.com
+        type: string
+      profile_id:
+        example: 1
+        type: integer
+      profile_type:
+        example: employee
+        type: string
+      roles:
+        example:
+        - chief
+        items:
+          type: string
+        type: array
+      username:
+        example: chief1
+        type: string
+    type: object
+  respond.ErrorResponse:
+    properties:
+      code:
+        type: integer
+      message:
+        type: string
+    type: object
+  stages.AddStageRequest:
+    properties:
+      event_date:
+        type: string
+      note:
+        type: string
+      stage_id:
+        type: integer
+    type: object
+  stages.Stage:
+    properties:
+      code:
+        type: string
+      name:
+        type: string
+      sort_order:
+        type: integer
+      stage_id:
+        type: integer
+    type: object
+  stages.StageUpdate:
+    properties:
+      case_id:
+        type: integer
+      created_at:
+        type: string
+      created_by:
+        type: integer
+      event_date:
+        type: string
+      note:
+        type: string
+      stage_id:
+        type: integer
+      stage_name:
+        type: string
+      update_id:
+        type: integer
+    type: object
+info:
+  contact: {}
+  description: Backend API for ClaimDesk
+  title: ClaimDesk API
+  version: "1.0"
+paths:
+  /admin/metrics:
+    get:
+      produces:
+      - text/plain
+      responses:
+        "200":
+          description: only chief can see this
+          schema:
+            type: string
+        "401":
+          description: Unauthorized
+          schema:
+            type: string
+        "403":
+          description: Forbidden
+          schema:
+            type: string
+      security:
+      - BearerAuth: []
+      summary: Admin metrics example
+      tags:
+      - admin
+  /applications:
+    get:
+      parameters:
+      - description: 'Фильтр: new, reviewing, accepted, rejected'
+        in: query
+        name: status
+        type: string
+      - description: Страница (default 1)
+        in: query
+        name: page
+        type: integer
+      - description: Записей на странице (default 20)
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/applications.ListResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            type: string
+      security:
+      - BearerAuth: []
+      summary: Список заявок
+      tags:
+      - applications
+    post:
+      consumes:
+      - application/json
+      description: Клиент заполняет форму на главной странице без авторизации
+      parameters:
+      - description: Данные заявки
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/applications.CreateRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/applications.Application'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/respond.ErrorResponse'
+      summary: Создать заявку (публичный эндпоинт)
+      tags:
+      - applications
+  /applications/{id}:
+    get:
+      parameters:
+      - description: ID заявки
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/applications.Application'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/respond.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Получить заявку по ID
+      tags:
+      - applications
+  /applications/{id}/convert:
+    post:
+      description: 'Создаёт дело и клиента, привязывает к заявке. Доступно: chief,
+        lawyer'
+      parameters:
+      - description: ID заявки
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/applications.ConvertResult'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/respond.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/respond.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Конвертировать заявку в дело
+      tags:
+      - applications
+  /applications/{id}/status:
+    patch:
+      consumes:
+      - application/json
+      parameters:
+      - description: ID заявки
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Новый статус
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/applications.UpdateStatusRequest'
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/respond.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Сменить статус заявки
+      tags:
+      - applications
+  /cases:
+    get:
+      parameters:
+      - description: Фильтр по статусу
+        in: query
+        name: status_id
+        type: integer
+      - description: Фильтр по юристу
+        in: query
+        name: lawyer_id
+        type: integer
+      - description: Страница
+        in: query
+        name: page
+        type: integer
+      - description: Записей на странице
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/cases.ListResponse'
+      security:
+      - BearerAuth: []
+      summary: Список дел
+      tags:
+      - cases
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Данные дела
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/cases.CreateRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/cases.Case'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/respond.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Создать дело
+      tags:
+      - cases
+  /cases/{case_id}/stages:
+    get:
+      description: Возвращает все записанные этапы для конкретного дела
+      parameters:
+      - description: ID дела
+        in: path
+        name: case_id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/stages.StageUpdate'
+            type: array
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/respond.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: История этапов по делу
+      tags:
+      - stages
+    post:
+      consumes:
+      - application/json
+      description: Фиксирует прохождение этапа с датой и комментарием
+      parameters:
+      - description: ID дела
+        in: path
+        name: case_id
+        required: true
+        type: integer
+      - description: Данные этапа
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/stages.AddStageRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/stages.StageUpdate'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/respond.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Записать этап по делу
+      tags:
+      - stages
+  /cases/{id}:
+    get:
+      parameters:
+      - description: ID дела
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/cases.Case'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/respond.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/respond.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Получить дело по ID
+      tags:
+      - cases
+    put:
+      consumes:
+      - application/json
+      parameters:
+      - description: ID дела
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Обновляемые поля
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/cases.UpdateRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/cases.Case'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/respond.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Обновить данные дела
+      tags:
+      - cases
+  /cases/{id}/assign:
+    put:
+      consumes:
+      - application/json
+      parameters:
+      - description: ID дела
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: ID юриста
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/cases.AssignRequest'
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/respond.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Назначить юриста на дело
+      tags:
+      - cases
+  /cases/{id}/status:
+    patch:
+      consumes:
+      - application/json
+      parameters:
+      - description: ID дела
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Новый статус
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/cases.UpdateStatusRequest'
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/respond.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Сменить статус дела
+      tags:
+      - cases
+  /me:
+    get:
+      description: Returns JWT claims + creates/updates employee/client profile in
+        Postgres
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/httpapi.MeResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            type: string
+        "500":
+          description: Internal Server Error
+          schema:
+            type: string
+      security:
+      - BearerAuth: []
+      summary: Current user info + profile sync
+      tags:
+      - auth
+  /stages:
+    get:
+      description: Возвращает все 21 этап в порядке sort_order
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/stages.Stage'
+            type: array
+      security:
+      - BearerAuth: []
+      summary: Справочник этапов
+      tags:
+      - stages
+securityDefinitions:
+  BearerAuth:
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"

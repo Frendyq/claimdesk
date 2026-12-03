@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="ClaimDesk">
+  <rect width="512" height="512" rx="112" fill="#2563eb"/>
+  <path d="M256 72 392 126v104c0 86-54 163-136 210-82-47-136-124-136-210V126L256 72Z" fill="#fff"/>
+  <path d="M256 119 350 156v75c0 60-36 114-94 151-58-37-94-91-94-151v-75l94-37Z" fill="#0f172a"/>
+  <path d="M199 267h114l-15-52c-5-17-15-25-32-25h-20c-17 0-27 8-32 25l-15 52Z" fill="#60a5fa"/>
+  <path d="M185 270h142c9 0 17 8 17 17v45c0 9-8 17-17 17H185c-9 0-17-8-17-17v-45c0-9 8-17 17-17Z" fill="#fff"/>
+  <circle cx="210" cy="332" r="18" fill="#0f172a"/>
+  <circle cx="302" cy="332" r="18" fill="#0f172a"/>
+  <path d="M210 291h92" stroke="#0f172a" stroke-width="16" stroke-linecap="round"/>
+</svg>

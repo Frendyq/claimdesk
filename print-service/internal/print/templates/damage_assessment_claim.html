@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Заявление об определении размера вреда причиненного имуществу</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @page {
+            size: A4;
+            margin: 20mm;
+        }
+
+        html, body {
+            width: 210mm;
+        }
+
+        body {
+            font-family: "Times New Roman", Times, serif;
+            font-size: 14px;
+            line-height: 1.5;
+            color: #000;
+            background: #fff;
+            margin: 0 auto;
+        }
+
+        .document {
+            width: 100%;
+        }
+
+        .registration-stamp {
+            float: left;
+            width: 140px;
+            border: 2px solid #000;
+            padding: 5px;
+            font-size: 11px;
+            line-height: 1.3;
+            margin-right: 20px;
+            margin-bottom: 20px;
+            page-break-inside: avoid;
+        }
+
+        .registration-stamp .company-name {
+            font-weight: bold;
+            font-size: 10px;
+            border-bottom: 1px solid #000;
+            padding-bottom: 3px;
+            margin-bottom: 3px;
+        }
+
+        .registration-stamp .outgoing {
+            display: flex;
+            align-items: baseline;
+        }
+
+        .registration-stamp .outgoing-label {
+            font-size: 9px;
+        }
+
+        .registration-stamp .outgoing-number {
+            font-size: 14px;
+            font-weight: bold;
+            color: #0066cc;
+            margin-left: 5px;
+        }
+
+        .registration-stamp .date-line {
+            display: flex;
+            gap: 5px;
+            margin-top: 3px;
+            flex-wrap: wrap;
+        }
+
+        .registration-stamp .date-field {
+            border-bottom: 1px solid #000;
+            min-width: 25px;
+            text-align: center;
+            color: #0066cc;
+        }
+
+        .header-right {
+            text-align: right;
+            margin-bottom: 30px;
+            page-break-inside: avoid;
+        }
+
+        .header-right p {
+            margin-bottom: 2px;
+        }
+
+        .header-right .bold {
+            font-weight: bold;
+        }
+
+        .clear {
+            clear: both;
+        }
+
+        .title {
+            text-align: center;
+            font-weight: bold;
+            margin: 30px 0 25px 0;
+            text-decoration: underline;
+            font-size: 18px;
+            page-break-inside: avoid;
+        }
+
+        .title-multiline {
+            display: block;
+        }
+
+        .content {
+            text-align: justify;
+        }
+
+        .content p {
+            margin-bottom: 12px;
+            text-indent: 1.5em;
+        }
+
+        .content .no-indent {
+            text-indent: 0;
+        }
+
+        .phone-section {
+            margin-top: 24px;
+            margin-bottom: 24px;
+            page-break-inside: avoid;
+        }
+
+        .phone-section strong {
+            font-weight: bold;
+        }
+
+        .signature-section {
+            margin-top: 40px;
+            display: table;
+            width: 100%;
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+
+        .signature-left,
+        .signature-center,
+        .signature-right {
+            display: table-cell;
+            vertical-align: bottom;
+        }
+
+        .signature-left {
+            font-weight: bold;
+            text-align: left;
+            width: 35%;
+        }
+
+        .signature-center {
+            width: 30%;
+            text-align: center;
+            height: 90px;
+        }
+
+        .signature-right {
+            font-weight: bold;
+            text-align: right;
+            width: 35%;
+        }
+
+        .stamp-image {
+            max-width: 120px;
+            max-height: 120px;
+            opacity: 0.85;
+        }
+    </style>
+</head>
+<body>
+<div class="document">
+    <!--
+    <div class="registration-stamp">
+        <div class="company-name">{{.SenderCompanyShort}}</div>
+        <div class="outgoing">
+            <span class="outgoing-label">ИСХОДЯЩИЕ №</span>
+            <span class="outgoing-number">{{.OutgoingNumber}}</span>
+        </div>
+        <div class="date-line">
+            <span>"</span>
+            <span class="date-field">{{.OutgoingDay}}</span>
+            <span>"</span>
+            <span class="date-field">{{.OutgoingMonth}}</span>
+            <span>20</span>
+            <span class="date-field">{{.OutgoingYear}}</span>
+            <span>г.</span>
+        </div>
+    </div>
+    -->
+
+    <div class="header-right">
+        <p>В АО Страховая компания «{{.InsuranceCompany}}»</p>
+        <p>В интересах: <span class="bold">{{.ClientFullName}}</span></p>
+        <p>От: <span class="bold">{{.SenderCompany}}</span></p>
+        <p>В лице {{.DirectorName}}</p>
+        <p>Адрес: {{.SenderAddress}}</p>
+        <p>Тел.: {{.SenderPhone}}</p>
+    </div>
+
+    <div class="clear"></div>
+
+    <h1 class="title">
+        <span class="title-multiline">Заявление об определении размера вреда</span>
+        <span class="title-multiline">причиненного имуществу</span>
+    </h1>
+
+    <div class="content">
+        <p>
+            В связи с произошедшим ДТП, произошедшим {{.AccidentDate}}.
+        </p>
+
+        <p class="no-indent">
+            по адресу: {{.AccidentAddress}}
+        </p>
+
+        <p class="no-indent">
+            Событие произошло при следующих обстоятельствах:
+        </p>
+
+        <p class="no-indent">
+            Водитель {{.GuiltyDriverName}}, управляя Т/С {{.GuiltyVehicle}}, с ГРНЗ {{.GuiltyPlateNumber}},
+        </p>
+
+        <p class="no-indent">
+            допустил столкновение с Т/С {{.VictimVehicle}}, с ГРНЗ {{.VictimPlateNumber}}, под управлением
+            {{.VictimDriverName}}.
+        </p>
+
+        <p class="no-indent">
+            Прошу организовать расчет размера вреда, причиненного имуществу: {{.DamagedProperty}},
+            {{.DamagedPropertyPlate}}.
+        </p>
+
+        <p class="no-indent">
+            Осмотр поврежденного транспортного средства прошу провести по адресу:
+            {{.InspectionAddress}} (по согласованию).
+        </p>
+    </div>
+
+    <div class="phone-section">
+        <p><strong>Телефон:</strong> {{.ContactPhone}}</p>
+    </div>
+
+    <div class="signature-section">
+        <div class="signature-left">Генеральный директор</div>
+        <div class="signature-center">
+            {{if .StampImagePath}}
+            <img src="{{.StampImagePath}}" class="stamp-image" alt="Печать">
+            {{end}}
+        </div>
+        <div class="signature-right">{{.DirectorSignatureName}}</div>
+    </div>
+</div>
+</body>
+</html>

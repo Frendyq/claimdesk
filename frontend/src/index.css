@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  background: #f8fafc;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 1. Стандартная змейка (для старичков) */
+@keyframes draw-border-md {
+  from { stroke-dashoffset: 800; }
+  to { stroke-dashoffset: 0; }
+}
+.animate-draw {
+  animation: draw-border-md 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* 2. Короткая змейка (для кнопок Сегодня/Неделя/Месяц) */
+@keyframes draw-border-sm {
+  from { stroke-dashoffset: 500; }
+  to { stroke-dashoffset: 0; }
+}
+.animate-draw-sm {
+  animation: draw-border-sm 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* 3. Длинная змейка (для большого блока дат) */
+@keyframes draw-border-lg {
+  from { stroke-dashoffset: 2000; }
+  to { stroke-dashoffset: 0; }
+}
+.animate-draw-lg {
+  animation: draw-border-lg 1.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* утилиты для GPU и вылета */
+@layer utilities {
+  .animate-slide-up {
+    will-change: transform, opacity;
+    animation: slideUpFade 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+}

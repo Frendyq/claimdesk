@@ -1,0 +1,36 @@
+variables:
+  GIT_DEPTH: 0 
+
+# Добавляем стадию теста перед деплоем
+stages:
+  - test
+
+# Стейдж тестирования бэкенда
+test-backend:
+  image: golang:1.26-alpine
+  stage: test
+  script:
+    - cd backend
+    - go mod download 
+    - go test -v ./... 
+  rules:
+    - changes:
+        - backend/**/*
+
+# Стейдж тестирования фронтенда
+test-frontend:
+  image: node:20-alpine 
+  stage: test
+  cache:
+    key:
+      files:
+        - frontend/yarn.lock 
+    paths:
+      - frontend/node_modules/
+  script:
+    - cd frontend
+    - yarn install --frozen-lockfile 
+    - yarn test --watchAll=false 
+  rules:
+    - changes:
+        - frontend/**/*
